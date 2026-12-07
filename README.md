@@ -177,17 +177,12 @@ tests/              Regression and behavior checks
 
 ## Authors
 
-- **elsayed elmandoh** - NLP / LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+- **elsayed elmandoh** - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
 - **verina fouad** - Applied AI / Machine Learning Engineer
 - **ahmed abdelhamid** - Generative AI Engineer
 - **nada shady** - AI Engineer
 - **salma magdy** - Data Scientist
 
-[![linkedin](https://img.shields.io/badge/elsayed-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/elsayed-elmandoh-b5849a1b8/)
-[![linkedin](https://img.shields.io/badge/verina-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/verina-fouad/)
-[![linkedin](https://img.shields.io/badge/ahmed-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/ahmed-abdelhameed-ai/)
-[![linkedin](https://img.shields.io/badge/nada-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/nadashady/)
-[![linkedin](https://img.shields.io/badge/salma-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/salma-magdy-ml/)
-[![linkedin-post](https://img.shields.io/badge/post-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://lnkd.in/p/ed7cysES)
-[![github](https://img.shields.io/badge/GitHub-repo-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elsayedelmandoh/spaceeye-geoai)
+LinkedIn write-up: https://lnkd.in/p/ed7cysES
+
 
