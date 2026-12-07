@@ -1,5 +1,6 @@
 # SpaceEye: R7 inspection priority observatory
 
+LinkedIn write-up: https://lnkd.in/p/ed7cysES
 رادار العاصمة الجديدة: شركة تمتلك مدينة.
 *(New Capital radar: a company that owns a city.)*
 
@@ -177,12 +178,10 @@ tests/              Regression and behavior checks
 
 ## Authors
 
-- **elsayed elmandoh** - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+- **elsayed elmandoh** - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
 - **verina fouad** - Applied AI / Machine Learning Engineer
 - **ahmed abdelhamid** - Generative AI Engineer
 - **nada shady** - AI Engineer
 - **salma magdy** - Data Scientist
-
-LinkedIn write-up: https://lnkd.in/p/ed7cysES
 
 
