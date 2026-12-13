@@ -179,9 +179,8 @@ tests/              Regression and behavior checks
 ## Authors
 
 - **Elsayed Elmandoh** - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
-- **verina fouad** - Applied AI / Machine Learning Engineer
-- **ahmed abdelhamid** - Generative AI Engineer
-- **nada shady** - AI Engineer
-- **salma magdy** - Data Scientist
-
+- **verina fouad** - Applied AI / Machine Learning Engineer - [LinkedIn](https://www.linkedin.com/in/verina-fouad/)
+- **ahmed abdelhamid** - Generative AI Engineer - [LinkedIn](https://www.linkedin.com/in/ahmed-abdelhameed-ai/)
+- **nada shady** - AI Engineer - [LinkedIn](https://www.linkedin.com/in/nadashady/)
+- **salma magdy** - Data Scientist - [LinkedIn](https://www.linkedin.com/in/salma-magdy-ml/)
 
