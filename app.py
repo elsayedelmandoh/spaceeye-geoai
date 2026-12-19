@@ -22,6 +22,7 @@ from src.dashboard import insights
 from src.dashboard.chatbot_status import CHATBOT_URL, chatbot_is_up
 from src.dashboard.exports import export_csv
 from src.dashboard.ops_visits import load_visits, render_ops_visits_form  # T-NA-04
+from src.inference.land_area import published_count
 from src.pipeline.common import APP as PIPELINE_APP_DATA
 from src.pipeline.common import CFG
 
@@ -172,6 +173,23 @@ def metric_tile(label: str, value: object, unit: str, denominator: str,
     with st.container(border=True):
         st.metric(label=f"{origin} {label}", value=f"{value} {unit}".strip())
         st.caption(f"{denominator} · as of {as_of}")
+
+
+def land_area_tile(facts) -> tuple[str, str]:
+    """The land-area tile as the sources publish it: the value and its caption.
+
+    The stored number is a published acre or feddan count converted, so it is
+    shown as approximate with the published count beside it, never as a second
+    conversion into feddan.
+    """
+    if facts is None or facts["land_area_origin"] != "real":
+        return "not published", "generated on other screens"
+
+    m2 = float(facts["land_area_m2"])
+    published = published_count(m2)
+    caption = (f"{published[0]:g} {published[1]} published, converted"
+               if published else "published figure, converted")
+    return f"about {m2:,.0f} m²", caption
 
 
 def page_header(icon: str, title: str, subtitle: str = "") -> None:
@@ -1969,9 +1987,8 @@ def render_named_compound(code: str, names: pd.DataFrame, sources: pd.DataFrame)
     if facts is not None:
         with tiles[2]:
             real = facts["land_area_origin"] == "real"
-            metric_tile("Land area", f"{facts['land_area_m2'] / CFG['compounds']['feddan_m2']:,.0f}" if real
-                        else "not published", "feddan" if real else "",
-                        "published" if real else "generated on other screens", asof,
+            value, caption = land_area_tile(facts)
+            metric_tile("Land area", value, "", caption, asof,
                         ORIGIN_REAL if real else ORIGIN_GENERATED)
         with tiles[3]:
             real = facts["units_origin"] == "real"
