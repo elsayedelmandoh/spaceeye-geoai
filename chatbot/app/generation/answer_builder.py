@@ -1,7 +1,9 @@
 
-from typing import Any
-from datetime import datetime
 import re
+from datetime import datetime
+from typing import Any
+
+from src.inference.land_area import area_phrase
 
 
 def _value(data: dict | None, key: str, default="غير متاح"):
@@ -59,6 +61,11 @@ def _format_profile(profile: dict | None) -> list[str]:
             origin = profile.get(origin_key)
 
         suffix = f" ({_origin_label(origin)})" if origin else ""
+
+        if key == "land_area_m2":
+            note = f" — {_origin_label(origin)}" if origin else ""
+            lines.append(f"- مساحة الأرض: {area_phrase(value)}{note}")
+            continue
 
         if key == "coverage_max":
             value = f"{float(value) * 100:.1f}"
