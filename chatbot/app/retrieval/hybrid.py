@@ -156,12 +156,14 @@
 
 
 from chatbot.app.generation.query_understanding import understand_query
+from chatbot.app.retrieval.identifiers import (
+    canonical_code,
+    split_by_code,
+)
 from chatbot.app.retrieval.structured import (
     get_compound_profile,
     get_kpi,
 )
-from chatbot.app.retrieval.vector_store import search_documents
-
 
 DOCUMENT_TYPES = {
     "published_statements": "published_statement",
@@ -180,8 +182,10 @@ def _build_where(
 
     conditions = []
 
-    if compound:
-        conditions.append({"compound": compound})
+    code = canonical_code(compound)
+
+    if code:
+        conditions.append({"compound": code})
 
     if document_type:
         conditions.append({"document_type": document_type})
@@ -205,19 +209,42 @@ def _retrieve_project_data(compound: str) -> dict:
     }
 
 
+def _search(
+    query: str,
+    n_results: int,
+    where: dict | None,
+) -> list[dict]:
+    """Query the vector store.
+
+    Imported here so the retrieval guard is testable without the optional
+    chatbot extra installed.
+    """
+
+    from chatbot.app.retrieval.vector_store import search_documents
+
+    return search_documents(
+        query=query,
+        n_results=n_results,
+        where=where,
+    )
+
+
 def _retrieve_evidence(
     query: str,
     compounds: list[str],
     document_type: str | None,
     n_results: int,
-) -> list[dict]:
+) -> tuple[list[dict], int]:
     """
     Retrieve evidence separately for each requested project.
 
     When no project code is supplied, perform a general unfiltered search.
+    A record whose stored code is not the requested code is dropped and
+    counted, never relabelled with the requested code.
     """
 
     evidence = []
+    dropped = 0
 
     # General search: no compound filter.
     if not compounds:
@@ -226,39 +253,45 @@ def _retrieve_evidence(
             document_type=document_type,
         )
 
-        return search_documents(
-            query=query,
-            n_results=n_results,
-            where=where,
+        return (
+            _search(
+                query=query,
+                n_results=n_results,
+                where=where,
+            ),
+            0,
         )
 
     # Project-specific search: one Chroma query per project.
     for compound in compounds:
+        code = canonical_code(compound)
+
         where = _build_where(
-            compound=compound,
+            compound=code,
             document_type=document_type,
         )
 
-        matches = search_documents(
+        matches = _search(
             query=query,
             n_results=n_results,
             where=where,
         )
 
-        for match in matches:
+        kept, mismatched = split_by_code(matches, code)
+
+        dropped += len(mismatched)
+
+        for match in kept:
             item = dict(match)
             metadata = dict(item.get("metadata") or {})
 
-            item["compound"] = compound
+            item["compound"] = code
             item["metadata"] = metadata
-
-            # Keep the project code explicit even if the original metadata
-            # does not contain it.
-            item["metadata"]["compound"] = compound
+            item["metadata"]["compound"] = code
 
             evidence.append(item)
 
-    return evidence
+    return evidence, dropped
 
 
 def retrieve_hybrid(
@@ -293,14 +326,12 @@ def retrieve_hybrid(
     )
     rewritten_query = understanding["rewritten_query"]
 
-    # Remove duplicates and validate codes defensively.
+    # Remove duplicates and write every code one way ("C3" -> "C03");
+    # a code that is not a compound code is dropped, never searched for.
     compounds = list(dict.fromkeys(
-        code.upper()
-        for code in compounds
-        if isinstance(code, str)
-        and len(code) == 3
-        and code[0].upper() == "C"
-        and code[1:].isdigit()
+        code
+        for code in (canonical_code(value) for value in compounds)
+        if code
     ))
 
     # Keep the legacy singular field for existing code.
@@ -327,6 +358,7 @@ def retrieve_hybrid(
             },
             "evidence": [],
             "evidence_count": 0,
+            "evidence_dropped": 0,
             "understanding_mode": understanding["understanding_mode"],
         }
 
@@ -366,6 +398,7 @@ def retrieve_hybrid(
 
     # 5. Retrieve textual evidence.
     evidence = []
+    evidence_dropped = 0
 
     if "text_evidence" in search_targets:
         document_type = DOCUMENT_TYPES.get(intent)
@@ -375,7 +408,7 @@ def retrieve_hybrid(
             document_type = None
 
         # Knowledge chunks carry no compound code, so never filter them by one.
-        evidence = _retrieve_evidence(
+        evidence, evidence_dropped = _retrieve_evidence(
             query=rewritten_query,
             compounds=[] if intent == "knowledge" else compounds,
             document_type=document_type,
@@ -394,6 +427,7 @@ def retrieve_hybrid(
         "structured_data": structured_data,
         "evidence": evidence,
         "evidence_count": len(evidence),
+        "evidence_dropped": evidence_dropped,
         "needs_clarification": False,
         "clarification_question": "",
         "understanding_mode": understanding["understanding_mode"],
