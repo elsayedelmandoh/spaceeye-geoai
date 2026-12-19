@@ -31,6 +31,7 @@ if str(module_root) not in sys.path:
 from datetime import datetime
 from typing import Any
 
+from src.inference.land_area import area_phrase
 from src.inference.tools import build_inspection_context
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -91,7 +92,7 @@ def generate_deterministic_report(
     else:
         exposure_sentence = f"مدة التعرض للاشتراطات K5 = ({k5:g}) شهراً، وهي مؤشر فحص أولي وليست غرامة مقدّرة"
         k5_card = f"{k5:g} شهر"
-    area_sentence = f"، بمساحة أرض معتمدة ({land_area:,.0f} م²)" if land_area is not None else ""
+    area_sentence = f"، بمساحة أرض معلنة {area_phrase(land_area)}" if land_area is not None else ""
     complaints_sentence = (
         f" كما سُجّل عدد ({cmp_count}) شكوى تشغيلية (بيانات محاكاة) واردة على المشروع حتى تاريخ الأساس."
         if cmp_count is not None
