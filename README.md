@@ -36,7 +36,7 @@ LinkedIn write-up: https://lnkd.in/p/ed7cysES
 - **Problem.** Eng. Khaled Abbas, chairman of ACUD, said in a public TV interview that there are more than 500 developers and more than 600 projects, and that field review happens every 3 months ([presentation](docs/deliverables/01-presentation/presentation.md)). A committee cannot visit everything, so which compounds should it visit first?
 - **Goal.** Rank the 12 coded R7 compounds so the inspection committee can visit up to 4 per cycle, each with a reason. The committee decides.
 - **Solution / aha.** Free public satellite data each quarter plus published developer statements feed three clocks, K2, K3 and K6. The worst signal sets the level; there are no weights. A Streamlit dashboard and a hybrid RAG chatbot present the list.
-- **Results.**In the frozen-clock backtest of six real check cases, 1 of 6 is detected under the after-start reading and 0 of 6 point-in-time; the target of 5 was fixed before computing and was not met ([backtest](data/BACKTEST_CURRENT.md)). On Track B generated data (**Synthetic - for training only**), recall@4 on the time test ranges from 0.250 to 1.000 across six methods against a random mean of 0.335, with only 4 distressed rows in the test, so statistical power is very low ([report](data/EW_REPORT_CURRENT.md)). The value is 0.007 to 0.102 million EGP per year under stated assumptions; it is not a measured saving ([decision memo](docs/deliverables/decision-memo.md)).
+- **Results.** In the frozen-clock backtest of six real check cases, 1 of 6 is detected under the after-start reading and 0 of 6 point-in-time; the target of 5 was fixed before computing and was not met ([backtest](data/BACKTEST_CURRENT.md)). On Track B generated data (**Synthetic - for training only**), recall@4 on the time test ranges from 0.250 to 1.000 across six methods against a random mean of 0.335, with only 4 distressed rows in the test, so statistical power is very low ([report](data/EW_REPORT_CURRENT.md)). The value is 0.007 to 0.102 million EGP per year under stated assumptions; it is not a measured saving ([decision memo](docs/deliverables/decision-memo.md)).
 
 ### Current scope
 
@@ -57,7 +57,7 @@ Use [the current report](data/EW_REPORT_CURRENT.md) for method-specific counts a
 ## Key Features
 
 - **Dashboard** ([app.py](app.py)): five screens, a track switch, code search and filters, a map click with a details panel, the `ops_visits` form, and a cycle-list CSV export. Screens and forms are in the [user guide](docs/deliverables/user-guide.md).
-- **Hybrid RAG chatbot** ([chatbot/](chatbot/), the project's only chatbot, opened by the dashboard's floating button): 10 intents, DuckDB facts plus Chroma vector search, Gemini within the approved 200-call budget ([configs/ai.yaml](configs/ai.yaml)) and local answers otherwise, and 9 sourced documents ([chatbot/knowledge](chatbot/knowledge/SOURCES.csv)).
+- **Hybrid RAG chatbot** ([chatbot/](chatbot/), the project's only chatbot, opened by the dashboard's floating button): 10 intents, DuckDB facts plus Chroma vector search, Gemini within the approved 200-call budget ([configs/ai.yaml](configs/ai.yaml)) and local answers otherwise, and 9 sourced documents ([chatbot/knowledge](chatbot/knowledge/SOURCES.csv)). One written compound code (`C3` reads as `C03`), and a retrieved record whose own code is not the one asked for is dropped and counted, never shown as that compound.
 - **Track A rule and indicators.** A is the derived building-activity score. K2 counts inactivity after the legacy start state; K3 measures elapsed months after the first available announced deadline; K4 records assessability. K6 measures time from a known launch/promise reference without confirmed observed start and remains unknown when evidence is insufficient. K5 is screening exposure, not verified contractual fine eligibility. The rule uses the worst applicable K2/K3/K6 signal, assessability and the may-be-complete cap. Selection uses eligible levels 1-3, then level, descending K2/K3 and code. Project thresholds live in [configs/data.yaml](configs/data.yaml). See the [implemented specification](data/IMPLEMENTED_DATA_SPEC.md).
 - **Track B generated what-if** (S1/S2/S3). Illustrative monetary fines and financial/priority what-if outputs are generated assumptions, not actual assessments or forecasts. See the [scenario contract](data/SCENARIO_CONTRACT_CURRENT.md).
 - **Quality gates and the v7 prepared release**, codes only. The package supplies Arabic committee lists, complaint-training corpora, 180 inspection contexts, synthetic visit exercises, current binary predictions and the S1/S2/S3 handoff. Contexts are not finished inspection reports; synthetic visits are not fieldwork. Raw inputs, private name mappings/truth, credentials and checkpoints are excluded.
@@ -179,8 +179,8 @@ tests/              Regression and behavior checks
 ## Authors
 
 - **Elsayed Elmandoh** - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
-- **verina fouad** - Applied AI / Machine Learning Engineer - [LinkedIn](https://www.linkedin.com/in/verina-fouad/)
-- **ahmed abdelhamid** - Generative AI Engineer - [LinkedIn](https://www.linkedin.com/in/ahmed-abdelhameed-ai/)
-- **nada shady** - AI Engineer - [LinkedIn](https://www.linkedin.com/in/nadashady/)
-- **salma magdy** - Data Scientist - [LinkedIn](https://www.linkedin.com/in/salma-magdy-ml/)
+- **Verina Fouad** - Applied AI / Machine Learning Engineer - [LinkedIn](https://www.linkedin.com/in/verina-fouad/)
+- **Ahmed Abdelhamid** - Generative AI Engineer - [LinkedIn](https://www.linkedin.com/in/ahmed-abdelhameed-ai/)
+- **Nada Shady** - AI Engineer - [LinkedIn](https://www.linkedin.com/in/nadashady/)
+- **Salma Magdy** - Data Scientist - [LinkedIn](https://www.linkedin.com/in/salma-magdy-ml/)
 
