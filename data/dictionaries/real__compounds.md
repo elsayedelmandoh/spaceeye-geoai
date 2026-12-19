@@ -7,7 +7,7 @@ Actual schema;12rows. Public/derived table; register origins remain explicit.
 | code | str | registered compound codes plus a planted unknown code | key | Coded compound identifier; accepted prepared tables use registered R7 codes. Planted unknown codes occur only in raw/quarantined test inputs. |
 | developer_code | str | see meaning | key | developer code; see current dataset contract and producing source module. |
 | district | str | see meaning | real | district; see current dataset contract and producing source module. |
-| land_area_m2 | float64 | see meaning | real/generated | Compound land area; adjacent land_area_origin states real or generated. |
+| land_area_m2 | float64 | see meaning | real/generated | Compound land area. Where the source published acres or feddan, this is that count converted (40 acres = 161,874 m2), not a survey measurement; adjacent land_area_origin states real or generated. |
 | land_area_origin | str | see meaning | key | Origin of register land area; retain alongside generated financial assumptions. |
 | floors_allowed | int64 | see meaning | generated | floors allowed; see current dataset contract and producing source module. |
 | floors_origin | str | see meaning | key | floors origin; see current dataset contract and producing source module. |
